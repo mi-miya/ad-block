@@ -1,0 +1,7 @@
+# tools/build.mjs が作る
+rules/
+# Chrome が読み込み時に作る
+_metadata/
+Thumbs.db
+.DS_Store
+*.log

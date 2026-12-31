@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "広告ブロック",
+  "version": "0.1.0",
+  "description": "広告の通信を止め、残った広告枠を隠します。サイトごとに止められます。閲覧の記録は外部に送りません。",
+  "minimum_chrome_version": "121",
+  "permissions": [
+    "alarms",
+    "declarativeNetRequest",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "広告ブロック",
+    "default_popup": "popup.html"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "ads",
+        "enabled": true,
+        "path": "rules/network.json"
+      }
+    ]
+  }
+}

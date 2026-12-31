@@ -1,0 +1,62 @@
+:root {
+  color-scheme: light dark;
+  --muted: light-dark(#5c6470, #a3abb8);
+  --line: light-dark(#dfe3e8, #3a4049);
+  --on: light-dark(#16794c, #35a871);
+  --off: light-dark(#8b939f, #6b7380);
+  --error: light-dark(#b3261e, #ff8a80);
+}
+
+body {
+  width: 280px;
+  margin: 0;
+  padding: 4px 16px 12px;
+  font: 14px/1.5 system-ui, "Yu Gothic UI", sans-serif;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.row span { min-width: 0; }
+.row strong { display: block; font-weight: 600; overflow-wrap: anywhere; }
+small, #info { color: var(--muted); font-size: 12px; }
+#info { margin: 10px 0 0; }
+#error { margin: 10px 0 0; color: var(--error); }
+
+input[role="switch"] {
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 22px;
+  margin: 0;
+  border-radius: 11px;
+  background: var(--off);
+  cursor: inherit;
+}
+
+input[role="switch"]::before {
+  content: "";
+  display: block;
+  width: 16px;
+  height: 16px;
+  margin: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.12s;
+}
+
+input[role="switch"]:checked { background: var(--on); }
+input[role="switch"]:checked::before { transform: translateX(18px); }
+input[role="switch"]:disabled { opacity: 0.45; }
+input[role="switch"]:focus-visible { outline: 2px solid var(--on); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  input[role="switch"]::before { transition: none; }
+}
